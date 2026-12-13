@@ -15,34 +15,24 @@ Only one mode may be active at a time.
 
 from __future__ import annotations
 
+import asyncio
 import argparse
 import json
 import os
 import sys
 from pathlib import Path
 
-# Determine if running as part of the assistant package or directly
-try:
-    from .config import load_settings, ConfigError, Settings
-    from .claude_cli import run_claude
-    from .language import detect_language
-    from .prompts import PromptBuilder, SKIP_TOKEN
-    from .handlers import ALLOWED_UPDATES, handle_start, handle_business_message
-    from .service import Outcome, Preview, on_business_message
-    from .store import load_history, load_seen_messages, load_runtime_state, HistoryStore, SeenMessages, RuntimeState
-    USE_RELATIVE_IMPORTS = True
-except ImportError:
-    # Direct execution - add project root to path
-    if "." not in sys.path:
-        sys.path.insert(0, ".")
-    from config import load_settings, ConfigError, Settings
-    from claude_cli import run_claude
-    from language import detect_language
-    from prompts import PromptBuilder, SKIP_TOKEN
-    from handlers import ALLOWED_UPDATES, handle_start, handle_business_message
-    from service import Outcome, Preview, on_business_message
-    from store import load_history, load_seen_messages, load_runtime_state, HistoryStore, SeenMessages, RuntimeState
-    USE_RELATIVE_IMPORTS = False
+# Import from assistant subpackage.
+# The project __init__.py (at project root) already adds both the project root
+# and the assistant/ subpackage to sys.path, so absolute imports always work
+# regardless of how bot.py is invoked (python -m bot or python bot.py).
+from assistant.config import load_settings, ConfigError, Settings
+from assistant.claude_cli import run_claude
+from assistant.language import detect_language
+from assistant.prompts import PromptBuilder, SKIP_TOKEN
+from assistant.handlers import ALLOWED_UPDATES, handle_start, handle_business_message
+from assistant.service import Outcome, Preview, on_business_message
+from assistant.store import load_history, load_seen_messages, load_runtime_state, HistoryStore, SeenMessages, RuntimeState
 
 try:
     import colorama  # type: ignore[import-not-found]
