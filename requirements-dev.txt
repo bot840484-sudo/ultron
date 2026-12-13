@@ -1,0 +1,9 @@
+"""Development dependencies for the Telegram Business personal assistant bot."""
+
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-rust>=1.0.0  # if using Rust-based extensions
+black>=23.0.0
+ruff>=0.1.0
+mypy>=1.8.0
+pytest-cov>=4.0.0

@@ -1,0 +1,31 @@
+# Docker ignore file for the Telegram Business bot
+# Exclude files that should not be in the build context
+
+.env
+.env.example
+*.log
+*.pyc
+__pycache__/
+*.tmp
+*.bak
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Large binaries / caches
+data/
+.packages/
+
+# Git
+.git/
+.gitignore
+
+# Poetry / pipenv
+poetry.lock

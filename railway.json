@@ -1,0 +1,74 @@
+{
+  "build": "docker",
+  "dockerfile": "Dockerfile",
+  "deploy": {
+    "startCommand": "python -m bot.py --settings-from-env"
+  },
+  "environmentVariables": [
+    {
+      "name": "TELEGRAM_BOT_TOKEN",
+      "type": "secret",
+      "description": "Telegram Bot OAuth token"
+    },
+    {
+      "name": "OWNER_ID",
+      "type": "number",
+      "description": "Your Telegram user ID"
+    },
+    {
+      "name": "AUTO_SEND",
+      "type": "boolean",
+      "description": "Auto-send mode (true/false)"
+    },
+    {
+      "name": "CLAUDE_CODE_OAUTH_TOKEN",
+      "type": "secret",
+      "description": "Claude OAuth token from `claude setup-token`"
+    },
+    {
+      "name": "CLAUDE_BIN",
+      "type": "string",
+      "description": "Path to claude binary"
+    },
+    {
+      "name": "CLAUDE_MODEL",
+      "type": "string",
+      "description": "Claude Code model to use"
+    },
+    {
+      "name": "CLAUDE_EFFORT",
+      "type": "string",
+      "description": "Claude effort level: low|medium|high|xhigh|max"
+    },
+    {
+      "name": "CLAUDE_TIMEOUT_SECONDS",
+      "type": "number",
+      "description": "Timeout in seconds for Claude CLI"
+    },
+    {
+      "name": "LIMIT_COOLDOWN_MINUTES",
+      "type": "number",
+      "description": "Rate limit cooldown in minutes"
+    },
+    {
+      "name": "OWNER_TAKEOVER_MINUTES",
+      "type": "number",
+      "description": "Owner takeover timeout in minutes"
+    },
+    {
+      "name": "HISTORY_LIMIT",
+      "type": "number",
+      "description": "Number of previous messages to keep"
+    },
+    {
+      "name": "DATA_DIR",
+      "type": "string",
+      "description": "Data directory path"
+    },
+    {
+      "name": "PROFILE_PATH",
+      "type": "string",
+      "description": "Path to profile.md"
+    }
+  ]
+}

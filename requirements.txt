@@ -1,0 +1,5 @@
+"""Production dependencies for the Telegram Business personal assistant bot."""
+
+aiogram>=3.13,<4
+python-dotenv>=1.0.0
+pydantic>=2.5.0
