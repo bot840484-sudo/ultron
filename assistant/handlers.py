@@ -109,6 +109,7 @@ async def handle_business_message(
         result = await on_business_message(
             message=text,
             message_id=message_id,
+            sender_id=user_id,
             settings=settings,
             bot_token=bot_token,
             is_command=text.startswith("/"),

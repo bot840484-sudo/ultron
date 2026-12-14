@@ -1,0 +1,13 @@
+# render.yaml - Render ga yuklanadi
+services:
+  - type: web
+    name: ultron
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m bot --settings-from-env
+    envVars:
+      OWNER_ID: 8791466896
+      AUTO_SEND: "false"
+      BOT_TOKEN: "placeholder-token-for-structure-only"  # FAKTİYAN TOKEN YO'Q! Faqat struktura
+      PORT: "8080"

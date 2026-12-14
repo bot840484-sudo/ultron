@@ -80,6 +80,7 @@ class OnBusinessMessageResult:
 async def on_business_message(
     message: str,
     message_id: str,
+    sender_id: int,
     *,
     settings: Settings,
     bot_token: str,
@@ -125,6 +126,13 @@ async def on_business_message(
     seen = load_seen_messages(settings)
     if seen.is_seen(message_id):
         logger.debug(f"Message {message_id} already seen; ignoring")
+        return OnBusinessMessageResult(outcome=Outcome.IGNORE)
+
+    # ------------------------------------------------------------------
+    # 0b. Quick: only respond to messages from the owner
+    # ------------------------------------------------------------------
+    if sender_id != settings.owner_id:
+        logger.debug(f"Message from {sender_id} is not from owner; ignoring")
         return OnBusinessMessageResult(outcome=Outcome.IGNORE)
 
     # ------------------------------------------------------------------

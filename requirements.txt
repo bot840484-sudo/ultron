@@ -1,5 +1,7 @@
-"""Production dependencies for the Telegram Business personal assistant bot."""
+# Production dependencies
+aiohttp>=3.8.0       # Web server va UptimeRobot pinglari
+python-dotenv>=1.0.0 # .env oqish (faqat import uchun, biz o'qmaymiz!)
 
-aiogram>=3.13,<4
-python-dotenv>=1.0.0
-pydantic>=2.5.0
+# Development dependencies (optional)
+pytest>=7.0.0        # Testlar
+pytest-asyncio>=0.21.0 # Async testlar
